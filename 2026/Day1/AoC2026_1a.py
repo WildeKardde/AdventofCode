@@ -18,7 +18,8 @@ IDVal = 0
 
 
 ## Get input
-with open("practice.dat") as file:
+#with open("practice.dat") as file:
+with open("live.dat") as file:
     for line in file:
         listofIDs.append(line.strip())
 
@@ -69,13 +70,18 @@ for IDNum in IDLib:
     elif IDCount > SecondCount:
         ThirdID = SecondID
         ThirdCount = SecondCount
-        Second]`1qaz
-        SecondID = i
+        SecondCount = IDCount
+        SecondID = IDNum
     elif IDCount > ThirdCount:
-        ThirdID = i
-    else:
-        break
+        ThirdID = IDNum
+        ThirdCount = IDCount
+#    else:
+#        break
 
 print (FirstID, SecondID, ThirdID)
+
+Total = FirstID * SecondID * ThirdID
+
+print ("Multiplied IDs: ", Total)
 
 
