@@ -10,13 +10,13 @@ patternlist = ["r", "o", "y", "g", "b", "v", "r", "o", "y", "g", "b", "v"]
 listofwaypoints = []
 totalsteps = 0
 waypointindex = 0
-
+origin = 0
 
 ## Get input
-with open("practice.dat") as file:
+#with open("practice.dat") as file:
 #with open("practice2.dat") as file:
 #with open("practice3.dat") as file:
-#with open("live.dat") as file:
+with open("live.dat") as file:
     for line in file:
         listofwaypoints.append(line.strip())
 
@@ -26,17 +26,18 @@ maxwaypoint = len(listofwaypoints)
 print (patternlist)
 print (listofwaypoints)
 
-while waypointindex < maxwaypoint:
-    nextindex = waypointindex + 1
-    currentvalue = patternlist.index(listofwaypoints[waypointindex])
-    nextvalue = next((n for n in patternlist if nextindex > waypointindex), None)
-    print("Waypoint Index= ", waypointindex)
-    print("Next Index= ", nextindex)
-    print("Current Value= ", currentvalue)
-    print("Next Value= ", nextvalue)
+for step in listofwaypoints:
+    print (step)
+    goal = patternlist.index(step)
 
-#    totalsteps += nextvalue - currentvalue
-    waypointindex += 1
+    if origin == goal:
+        stepcount = 6
+    elif origin < goal:
+        stepcount = goal - origin
+    elif origin > goal:
+        stepcount = (goal - origin) + 6
+    totalsteps += stepcount
+    origin = goal
 
 print(totalsteps)
 
