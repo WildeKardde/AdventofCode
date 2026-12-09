@@ -30,11 +30,11 @@ squarecount = 0
 winning = 0
 
 ## Get input and convert to array
-with open("practice_2a.dat") as file:
+#with open("practice_2a.dat") as file:
 #with open("practice_2b.dat") as file:
 #with open("practice_2c.dat") as file:
 #with open("practice_2d.dat") as file:
-#with open("practice_2e.dat") as file:
+with open("practice_2e.dat") as file:
 #with open("practice_2f.dat") as file:
 #with open("practice_2g.dat") as file:
 #with open("practice_2h.dat") as file:
@@ -75,8 +75,6 @@ print ("Tree grid points: ", treelocations)
 
 while treecount < len(treelocations):
     print (" ")
-    if winning == 1:
-        squarecount += 1
     winning = 0
     countthree = 0
     secondtreestep = 1
@@ -93,6 +91,7 @@ while treecount < len(treelocations):
         print ("Location of second tree: ", secondtree, "Position in list: ", treecount + secondtreestep)
         print ("Distance between first and second tree:", dist)
         while treecount + secondtreestep + thirdtreestep < len(treelocations):
+            winning = 0
 #            if winning == 1:
 #                print ("Breaking the third loop due to winning.")
 #                break
@@ -113,12 +112,13 @@ while treecount < len(treelocations):
                     print ("Distance between second and fourth tree: ", distfour)
                     if distbottom == distfour:
                         winning = 1
+                        squarecount += 1
                         print ("Found one!  Breaking the loop.\n")
                         break
-                fourthtreestep += 1
+                    fourthtreestep += 1
             thirdtreestep += 1
         secondtreestep += 1
     treecount += 1
 
-print (squarecount)
+print ("\nTotal number of squares: ", squarecount)
 
