@@ -35,11 +35,11 @@ winning = 0
 #with open("practice_2b.dat") as file:
 #with open("practice_2c.dat") as file:
 #with open("practice_2d.dat") as file:
-#with open("practice_2e.dat") as file:
+#ith open("practice_2e.dat") as file:
 #with open("practice_2f.dat") as file:
-with open("practice_2g.dat") as file:
+#with open("practice_2g.dat") as file:
 #with open("practice_2h.dat") as file:
-#with open("live.dat") as file:
+with open("live.dat") as file:
     for line in file:
         treemap.append(line.strip())
 while tmi < len(treemap):
@@ -113,9 +113,11 @@ while treecount < len(treelocations):
                     print ("Location of fourth tree: ", fourthtree)
                     dist24x, dist24y = determinedistance(secondtree, fourthtree)
                     dist34x, dist34y = determinedistance(thirdtree, fourthtree)
+                    dist14x, dist14y = determinedistance(firsttree, fourthtree)
+                    dist23x, dist23y = determinedistance(secondtree, thirdtree)
                     print ("X Distance between second and fourth tree: ", dist24x)
                     print ("Y Distance between second and fourth tree: ", dist24y)
-                    if dist13x == dist24x and dist13y == dist24y and dist12x == dist34x and dist12y == dist34y:
+                    if dist13x == dist24x and dist13y == dist24y and dist12x == dist34x and dist12y == dist34y and dist14x == dist23y and dist14y == dist23x:
                         winning = 1
                         squarecount += 1
                         print ("Found one!  Breaking the loop.\n")
