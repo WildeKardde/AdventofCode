@@ -82,18 +82,18 @@ while treecount < len(treelocations):
     countthree = 0
     secondtreestep = 1
     firsttree = treelocations[treecount]
-    distx = 0
-    disty = 0
+    dist12x = 0
+    dist12y = 0
     print ("Location of first tree: ", firsttree, "Position in list: ", treecount)
     while treecount + secondtreestep < len(treelocations):
         thirdtreestep = 1
         winning = 0
         secondtree = treelocations[treecount + secondtreestep]
         distbottom = 0
-        distx, disty = determinedistance(firsttree, secondtree)
+        dist12x, dist12y = determinedistance(firsttree, secondtree)
         print ("Location of second tree: ", secondtree, "Position in list: ", treecount + secondtreestep)
-        print ("X Distance between first and second tree:", distx)
-        print ("Y Distance between first and second tree: ", disty)
+        print ("X Distance between first and second tree:", dist12x)
+        print ("Y Distance between first and second tree: ", dist12y)
         while treecount + secondtreestep + thirdtreestep < len(treelocations):
             winning = 0
             if winning == 1:
@@ -102,19 +102,20 @@ while treecount < len(treelocations):
             winning = 0
             fourthtreestep = 1
             thirdtree = treelocations[treecount + secondtreestep + thirdtreestep]
-            distbottomx, distbottomy = determinedistance(firsttree, thirdtree)
+            dist13x, dist13y = determinedistance(firsttree, thirdtree)
             print ("Location of third tree: ", thirdtree, "Position in list: ", treecount + secondtreestep + thirdtreestep)
-            print ("X Distance between first and third tree: ", distbottomx)
-            print ("Y Distance between first and third tree: ", distbottomy)
-            if distbottomx == disty and distbottomy == distx:
+            print ("X Distance between first and third tree: ", dist13x)
+            print ("Y Distance between first and third tree: ", dist13y)
+            if dist13x == dist12y and dist13y == dist12x:
                 while treecount + secondtreestep + thirdtreestep + fourthtreestep < len(treelocations):
                     fourthtree = treelocations[treecount + secondtreestep + thirdtreestep + fourthtreestep]
                     print ("Tree positions in list: ", treecount, treecount + secondtreestep, treecount + secondtreestep + thirdtreestep, treecount + secondtreestep + thirdtreestep + fourthtreestep)
                     print ("Location of fourth tree: ", fourthtree)
-                    distfourx, distfoury = determinedistance(secondtree, fourthtree)
-                    print ("X Distance between second and fourth tree: ", distfourx)
-                    print ("Y Distance between second and fourth tree: ", distfoury)
-                    if distbottomx == distfourx and distbottomy == distfoury:
+                    dist24x, dist24y = determinedistance(secondtree, fourthtree)
+                    dist34x, dist34y = determinedistance(thirdtree, fourthtree)
+                    print ("X Distance between second and fourth tree: ", dist24x)
+                    print ("Y Distance between second and fourth tree: ", dist24y)
+                    if dist13x == dist24x and dist13y == dist24y and dist12x == dist34x and dist12y == dist34y:
                         winning = 1
                         squarecount += 1
                         print ("Found one!  Breaking the loop.\n")
