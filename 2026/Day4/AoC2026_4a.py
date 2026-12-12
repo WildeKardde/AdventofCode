@@ -16,6 +16,27 @@
 ## Practice line 6: r, 1 instruction -> rrr (???)
 ## Submit answer of total number of instructions (3+2+5+4+1+1 = 16)
 
+def frequencycount(inputlist):
+    index = 0
+    outputvalue = []
+    output = {}
+    while index < len(inputlist):
+        outputchar = inputlist[index]
+        if outputchar in output:
+            output[outputchar] += 1
+        else:
+            output[outputchar] = 1
+        index += 1
+    return output
+
+def noquestions(inputlist, frequencycount):
+    print ("This line has no questionable parts")
+    return len(frequencycount)
+
+def mixedbag(inputlist, frequencycount):
+    print ("This line has both questions and known portions")
+    return len(frequencycount)
+
 ## Initialize Variables
 brokenbarcodes = []
 brokenline = []
@@ -24,7 +45,7 @@ finalline = []
 testline = []
 barcodeindex = 0
 brokenlineindex = 0
-
+instructions = 0
 
 ## Import Data
 with open("practice_1.dat") as file:
@@ -41,8 +62,26 @@ print ("Full data after list conversion: ", brokenbarcodes)
 ## Reset
 barcodeindex = 0
 
+## Get frequency count for each line
 while barcodeindex < len(brokenbarcodes):
     brokenline = brokenbarcodes[barcodeindex]
     print ("Current line being worked on: ", brokenline)
     barcodeindex += 1
-    print (brokenline)
+    linefreq = frequencycount(brokenline)
+    print (linefreq)
+
+## Compare '?' to line length
+
+barcodeindex = 0
+while barcodeindex < len(brokenbarcodes):
+    brokenline = brokenbarcodes[barcodeindex]
+    print (linefreq['?'], len(brokenline))
+    if linefreq['?'] == len(brokenline) or linefreq['?'] == len(brokenline) - 1:
+        instructions += 1
+    elif '?' not in linefreq:
+        instructions += noquestions(brokenline, linefreq)
+    else:
+        instructions += mixedbag(brokenline, linefreq)
+    barcodeindex += 1
+print ("Instruction count: ", instructions)
+
