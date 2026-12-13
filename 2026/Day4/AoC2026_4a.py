@@ -37,14 +37,28 @@ def mixedbag(inputlist, frequencycount):
     print ("This line has both questions and known portions")
     return len(frequencycount)
 
+## Function to compare a possible solution to the goal list
+
+def compare(sourcelist, goallist):
+    print ("This is where we compare possible solutions to the broken line")
+    sourceindex = 0
+    goalindex = 0
+    matching = 0
+    while goalindex < len(goallist):
+        if sourcelist[sourceindex] == goallist[goalindex] or goallist[goalindex] == '?':
+            matching += 1
+            sourceindex += 1
+            goalindex += 1
+        if sourceindex == len(sourceindex):
+            sourceindex = 0
+        if matching == len(sourcelist):
+            break
+    return sourcelist
+
 ## Initialize Variables
 brokenbarcodes = []
 brokenline = []
-buildingline = []
-finalline = []
-testline = []
 barcodeindex = 0
-brokenlineindex = 0
 instructions = 0
 
 ## Import Data
@@ -62,26 +76,24 @@ print ("Full data after list conversion: ", brokenbarcodes)
 ## Reset
 barcodeindex = 0
 
-## Get frequency count for each line
+## Get frequency count for each line and compare to obvious instruction lengths
 while barcodeindex < len(brokenbarcodes):
     brokenline = brokenbarcodes[barcodeindex]
     print ("Current line being worked on: ", brokenline)
     barcodeindex += 1
     linefreq = frequencycount(brokenline)
     print (linefreq)
-
-## Compare '?' to line length
-
-barcodeindex = 0
-while barcodeindex < len(brokenbarcodes):
-    brokenline = brokenbarcodes[barcodeindex]
-    print (linefreq['?'], len(brokenline))
-    if linefreq['?'] == len(brokenline) or linefreq['?'] == len(brokenline) - 1:
+    if '?' not in linefreq:
+        instructionsadd = noquestions(brokenline, linefreq)
+        instructions += instructionsadd
+        print ("Instructions added: ", instructionsadd)
+    elif linefreq['?'] == len(brokenline) or linefreq['?'] == len(brokenline) - 1:
+        print ("Line frequency shows only one instruction")
+        print ("Instructions added: 1")
         instructions += 1
-    elif '?' not in linefreq:
-        instructions += noquestions(brokenline, linefreq)
     else:
-        instructions += mixedbag(brokenline, linefreq)
-    barcodeindex += 1
+        instructionsadd = mixedbag(brokenline, linefreq)
+        instructions += instructionsadd
+        print ("Instructions added: ", instructionsadd)
 print ("Instruction count: ", instructions)
 
