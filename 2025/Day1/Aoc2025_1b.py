@@ -40,28 +40,34 @@ while listposition < len(inputlist):
 
     # Determine spin direction and change position
 
+    print ("Current position: ", dialposition)
     if listitem[0] == 'L':
         dialposition = dialposition - distitem
     else:
         dialposition = dialposition + distitem
+    print ("New position: ", dialposition)
 
     # Check for value outside of 0 - 99
 
-    if dialposition == 0:
-        onzero += 1
-    elif dialposition < 0 or dialposition > 99:
+    if dialposition < 0 or dialposition > 99:
         while dialposition < 0 or dialposition > 99:
             if dialposition < 0:
                 dialposition = dialposition + 100
-                onzero += 1
+                if dialposition != 0:
+                    onzero += 1
+                print ("Click left, new position actually: ", dialposition)
             elif dialposition > 99:
                 dialposition = dialposition - 100
-                onzero += 1
+                if dialposition != 0:
+                    onzero += 1
+                print ("Click right, new position actually: ", dialposition)
 
     # Check for Position = 0
-    # if dialposition == 0:
-    #    onzero += 1
+    if dialposition == 0:
+        onzero += 1
+        print ("Ended on zero")
 
+    print ("Current count:", onzero)
     listposition += 1
 
 print (onzero)
