@@ -10,7 +10,8 @@ zerocount = 0
 startposition = 50
 currentposition = startposition
 
-for line in open("practice_1.dat"):
+#for line in open("practice_1.dat"):
+for line in open("live.dat"):
     inputlist.append(line.strip())
 
 print (inputlist)
@@ -33,6 +34,7 @@ while listposition < len(inputlist):
         print("Error, out of range.")
     print (listitem[0], ',', distitem)
 
+    startposition = currentposition
     if listitem[0] == 'L':
         currentposition -= distitem
 #        if currentposition < 0:
@@ -44,21 +46,22 @@ while listposition < len(inputlist):
 #            zerocount += 1
 #            print ("Passed Zero!")
 
+    print ("\nCurrent count: ", zerocount, "New position: ", currentposition)
 
-    print ("Current count: ", zerocount, "New position: ", currentposition)
-
-    if currentposition == 0 and distitem < 100:
+    if currentposition == 0:
         zerocount += 1
         print ("On Zero!")
     elif currentposition < 0:
         while currentposition < 0:
             currentposition += 100
-            zerocount += 1
+            if startposition != 0:
+                zerocount += 1
             print ("Below zero, new count is: ", currentposition)
     elif currentposition > 99:
         while currentposition > 99:
             currentposition -= 100
-            zerocount += 1
+            if startposition != 0:
+                zerocount += 1
             print ("Above 100, new count is: ", currentposition)
     listposition += 1
 
